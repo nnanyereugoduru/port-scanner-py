@@ -3,7 +3,7 @@ import threading
 import json
 import os
 from datetime import datetime
-FILEPATH = r'<file path>' 
+FILEPATH = r'\open_ports.json' # replace this with your desired file path
 open_ports = []
 
 def scan_port(host,port):   
@@ -16,6 +16,7 @@ def scan_port(host,port):
 def scan(host, start, end):
     for i in range(start, end+1):
         threading.Thread(target=scan_port, args=(host,i)).start()
+    save()
         
 def save():
     if os.path.exists(FILEPATH):
@@ -29,7 +30,7 @@ def save():
     with open(FILEPATH, "w") as f:
         json.dump(data, f, indent=4)
 
-print("working...")              
-save(scan("10.0.0.244",1,1002))
+print("working...")  
+scan("10.0.0.244",1,1024)            
 # use ipconfig in terminal also
-print(socket.gethostbyname(socket.gethostname())) # find current network ip
+print(socket.gethostbyname(socket.gethostname())) # find current network IP
